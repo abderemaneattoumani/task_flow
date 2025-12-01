@@ -45,6 +45,58 @@ const categoryColors = {
   'default': { bg: 'bg-gray-100 dark:bg-gray-900/50', text: 'text-gray-800 dark:text-gray-200' }
 };
 
+// --- NOUVELLE FONCTION : GÉNÉRER LES DONNÉES DE DÉMO ---
+function generateDemoData() {
+    const now = new Date();
+
+    const demoTasks = [
+        {
+            id: nextTaskId++,
+            title: 'Finaliser la documentation du stage',
+            description: 'Relecture et mise en forme professionnelle du rapport d\'activités de stage. Mettre à jour les schémas UML.',
+            category: 'Travail',
+            completed: false,
+            createdAt: new Date(now.getTime() - 86400000).toISOString() // Il y a 1 jour
+        },
+        {
+            id: nextTaskId++,
+            title: 'Analyse vidéo du dernier match (Football)',
+            description: 'Revoir les 15 dernières minutes du match de dimanche pour identifier les erreurs de placement défensif et les schémas d\'attaque ratés.',
+            category: 'Personnel',
+            completed: false,
+            createdAt: new Date(now.getTime() - 172800000).toISOString() // Il y a 2 jours
+        },
+        {
+            id: nextTaskId++,
+            title: 'Acheter matériel PC / Rentrée',
+            description: 'Récupérer un nouveau SSD NVMe de 1 To et un nouveau carnet de notes pour les cours de SLAM/SISR.',
+            category: 'Courses',
+            completed: false,
+            createdAt: new Date(now.getTime() - 3600000).toISOString() // Il y a 1 heure
+        },
+        {
+            id: nextTaskId++,
+            title: 'Séance d\'escalade / Bloc',
+            description: 'Entraînement de force sur le mur de bloc : travailler les voies cotées 6A+ et les mouvements dynamiques.',
+            category: 'Personnel',
+            completed: true, // Tâche complétée
+            createdAt: new Date(now.getTime() - 604800000).toISOString() // Il y a 1 semaine
+        },
+        {
+            id: nextTaskId++,
+            title: 'Préparer l\'examen d\'Anglais Technique',
+            description: 'Réviser le vocabulaire spécifique aux réseaux et à la sécurité.',
+            category: 'Travail',
+            completed: false,
+            createdAt: new Date(now.getTime()).toISOString()
+        }
+    ];
+
+    tasks = demoTasks;
+    categories = ['Travail', 'Personnel', 'Courses']; // Les catégories par défaut
+}
+// --------------------------------------------------------
+
 // Initialisation au chargement de la page
 document.addEventListener('DOMContentLoaded', () => {
   loadFromLocalStorage();
@@ -57,6 +109,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 // Configuration des écouteurs d'événements
 function setupEventListeners() {
+// ... (le reste de la fonction setupEventListeners reste inchangé)
   // Ajout de tâche
   document.getElementById('addTaskBtn').addEventListener('click', addTask);
   document.getElementById('taskTitle').addEventListener('keypress', (e) => {
@@ -80,6 +133,7 @@ function setupEventListeners() {
 
 // Ajouter une tâche
 function addTask() {
+// ... (reste inchangé)
   const titleInput = document.getElementById('taskTitle');
   const descriptionInput = document.getElementById('taskDescription');
   const categorySelect = document.getElementById('taskCategory');
@@ -114,6 +168,7 @@ function addTask() {
 
 // Supprimer une tâche
 function deleteTask(taskId) {
+// ... (reste inchangé)
   if (confirm('Êtes-vous sûr de vouloir supprimer cette tâche ?')) {
     tasks = tasks.filter(task => task.id !== taskId);
     saveToLocalStorage();
@@ -124,6 +179,7 @@ function deleteTask(taskId) {
 
 // Basculer l'état de complétion d'une tâche
 function toggleTask(taskId) {
+// ... (reste inchangé)
   const task = tasks.find(t => t.id === taskId);
   if (task) {
     task.completed = !task.completed;
@@ -135,6 +191,7 @@ function toggleTask(taskId) {
 
 // Rendre les tâches
 function renderTasks() {
+// ... (reste inchangé)
   const tasksList = document.getElementById('tasksList');
   const emptyState = document.getElementById('emptyState');
   
@@ -201,6 +258,7 @@ function renderTasks() {
 
 // Mettre à jour le compteur de tâches
 function updateTaskCounter() {
+// ... (reste inchangé)
   const activeTasks = tasks.filter(task => !task.completed).length;
   const counter = document.getElementById('taskCounter');
   counter.textContent = `Vous avez ${activeTasks} tâche(s) active(s) restante(s)`;
@@ -208,6 +266,7 @@ function updateTaskCounter() {
 
 // Ajouter une catégorie
 function addCategory() {
+// ... (reste inchangé)
   const input = document.getElementById('newCategoryInput');
   const categoryName = input.value.trim();
   
@@ -231,6 +290,7 @@ function addCategory() {
 
 // Supprimer une catégorie
 function deleteCategory(categoryName) {
+// ... (reste inchangé)
   if (confirm(`Êtes-vous sûr de vouloir supprimer la catégorie "${categoryName}" ?`)) {
     categories = categories.filter(cat => cat !== categoryName);
     
@@ -250,6 +310,7 @@ function deleteCategory(categoryName) {
 
 // Modifier une catégorie
 function editCategory(oldName) {
+// ... (reste inchangé)
   const newName = prompt('Nouveau nom de la catégorie:', oldName);
   
   if (!newName || newName.trim() === '') {
@@ -288,6 +349,7 @@ function editCategory(oldName) {
 
 // Rendre les catégories
 function renderCategories() {
+// ... (reste inchangé)
   const categoriesList = document.getElementById('categoriesList');
   
   categoriesList.innerHTML = categories.map(category => `
@@ -315,6 +377,7 @@ function renderCategories() {
 
 // Rendre les options de catégorie dans le select
 function renderCategoryOptions() {
+// ... (reste inchangé)
   const select = document.getElementById('taskCategory');
   
   select.innerHTML = '<option value="">Aucun</option>' + 
@@ -325,6 +388,7 @@ function renderCategoryOptions() {
 
 // Sauvegarder dans le localStorage
 function saveToLocalStorage() {
+// ... (reste inchangé)
   const data = {
     tasks,
     categories,
@@ -333,11 +397,12 @@ function saveToLocalStorage() {
   localStorage.setItem('taskflowData', JSON.stringify(data));
 }
 
-// Charger depuis le localStorage
+// --- FONCTION MODIFIÉE : CHARGER DEPUIS LOCALSTORAGE ---
 function loadFromLocalStorage() {
   const data = localStorage.getItem('taskflowData');
   
   if (data) {
+    // Si des données existent dans localStorage, on les charge
     try {
       const parsed = JSON.parse(data);
       tasks = parsed.tasks || [];
@@ -345,12 +410,21 @@ function loadFromLocalStorage() {
       nextTaskId = parsed.nextTaskId || 1;
     } catch (e) {
       console.error('Erreur lors du chargement des données:', e);
+      // En cas d'erreur de parsing, on utilise les données de démo
+      generateDemoData();
+      saveToLocalStorage(); // On les sauvegarde immédiatement
     }
+  } else {
+    // Si aucune donnée n'existe dans localStorage (première visite)
+    generateDemoData();
+    saveToLocalStorage(); // On les sauvegarde immédiatement
   }
 }
+// --------------------------------------------------------
 
 // Fonction utilitaire pour échapper le HTML
 function escapeHtml(text) {
+// ... (reste inchangé)
   const div = document.createElement('div');
   div.textContent = text;
   return div.innerHTML;
