@@ -1,144 +1,86 @@
-<!DOCTYPE html>
-<html class="light" lang="fr">
+<!doctype html>
+<html lang="fr">
 <head>
-  <meta charset="utf-8"/>
-  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-  <title>TaskFlow To-Do App</title>
-  
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  
-  <!-- Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap" rel="stylesheet"/>
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
-  
-  <!-- Styles personnalisés -->
-  <link rel="stylesheet" href="./styles/styles.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types taskflow">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f131b" media="(prefers-color-scheme: dark)">
+<title>Task Flow : vos tâches dans un calendrier</title>
+<meta name="description" content="Un calendrier de tâches sobre, qui montre les échéances qui approchent. Il marche sans connexion et rien ne quitte votre appareil.">
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icone-512.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" href="fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles/page.css">
+<script src="js/page.js" type="module"></script>
 </head>
-<body class="font-display bg-background-light dark:bg-background-dark">
-  <div class="relative flex min-h-screen w-full flex-col group/design-root overflow-x-hidden">
-    <div class="layout-container flex h-full grow flex-col">
-      <div class="px-4 flex flex-1 justify-center py-5 sm:py-10">
-        <div class="layout-content-container flex flex-col w-full max-w-[960px] flex-1">
-          
-          <!-- Header -->
-          <header class="flex items-center justify-between whitespace-nowrap px-4 py-3 sm:px-10">
-            <a href="index.html">
-                <div class="flex items-center gap-4 text-text-light dark:text-text-dark">
-                    <div class="size-8">
-                        <svg class="text-primary" fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M13.8261 30.5736C16.7203 29.8826 20.2244 29.4783 24 29.4783C27.7756 29.4783 31.2797 29.8826 34.1739 30.5736C36.9144 31.2278 39.9967 32.7669 41.3563 33.8352L24.8486 7.36089C24.4571 6.73303 23.5429 6.73303 23.1514 7.36089L6.64374 33.8352C8.00331 32.7669 11.0856 31.2278 13.8261 30.5736Z" fill="currentColor"></path>
-                            <path clip-rule="evenodd" d="M39.998 35.764C39.9944 35.7463 39.9875 35.7155 39.9748 35.6706C39.9436 35.5601 39.8949 35.4259 39.8346 35.2825C39.8168 35.2403 39.7989 35.1993 39.7813 35.1602C38.5103 34.2887 35.9788 33.0607 33.7095 32.5189C30.9875 31.8691 27.6413 31.4783 24 31.4783C20.3587 31.4783 17.0125 31.8691 14.2905 32.5189C12.0012 33.0654 9.44505 34.3104 8.18538 35.1832C8.17384 35.2075 8.16216 35.233 8.15052 35.2592C8.09919 35.3751 8.05721 35.4886 8.02977 35.589C8.00356 35.6848 8.00039 35.7333 8.00004 35.7388C8.00004 35.739 8 35.7393 8.00004 35.7388C8.00004 35.7641 8.0104 36.0767 8.68485 36.6314C9.34546 37.1746 10.4222 37.7531 11.9291 38.2772C14.9242 39.319 19.1919 40 24 40C28.8081 40 33.0758 39.319 36.0709 38.2772C37.5778 37.7531 38.6545 37.1746 39.3151 36.6314C39.9006 36.1499 39.9857 35.8511 39.998 35.764ZM4.95178 32.7688L21.4543 6.30267C22.6288 4.4191 25.3712 4.41909 26.5457 6.30267L43.0534 32.777C43.0709 32.8052 43.0878 32.8338 43.104 32.8629L41.3563 33.8352C43.104 32.8629 43.1038 32.8626 43.104 32.8629L43.1051 32.865L43.1065 32.8675L43.1101 32.8739L43.1199 32.8918C43.1276 32.906 43.1377 32.9246 43.1497 32.9473C43.1738 32.9925 43.2062 33.0545 43.244 33.1299C43.319 33.2792 43.4196 33.489 43.5217 33.7317C43.6901 34.1321 44 34.9311 44 35.7391C44 37.4427 43.003 38.7775 41.8558 39.7209C40.6947 40.6757 39.1354 41.4464 37.385 42.0552C33.8654 43.2794 29.133 44 24 44C18.867 44 14.1346 43.2794 10.615 42.0552C8.86463 41.4464 7.30529 40.6757 6.14419 39.7209C4.99695 38.7775 3.99999 37.4427 3.99999 35.7391C3.99999 34.8725 4.29264 34.0922 4.49321 33.6393C4.60375 33.3898 4.71348 33.1804 4.79687 33.0311C4.83898 32.9556 4.87547 32.8935 4.9035 32.8471C4.91754 32.8238 4.92954 32.8043 4.93916 32.7889L4.94662 32.777L4.95178 32.7688ZM35.9868 29.004L24 9.77997L12.0131 29.004C12.4661 28.8609 12.9179 28.7342 13.3617 28.6282C16.4281 27.8961 20.0901 27.4783 24 27.4783C27.9099 27.4783 31.5719 27.8961 34.6383 28.6282C35.082 28.7342 35.5339 28.8609 35.9868 29.004Z" fill="currentColor" fill-rule="evenodd"></path>
-                        </svg>
-                    </div>
-                    <h2 class="text-text-light dark:text-text-dark text-lg font-bold leading-tight tracking-[-0.015em]">TaskFlow TEST</h2>
-                </div>
-            </a>
-            
-
-            <a href="https://github.com/AbderemaneAttoumaniDEV" target="_blank" aria-label="View project on GitHub" class="flex max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 bg-input-light dark:bg-input-dark text-text-light dark:text-text-dark gap-2 text-sm font-bold leading-normal tracking-[0.015em] min-w-0 px-2.5 hover:bg-border-light dark:hover:bg-border-dark" href="#">
-              <svg fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg">
-                <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
-              </svg>
-            </a>
-          </header>
-
-          <!-- Main Content -->
-          <main class="flex flex-col gap-8 p-4">
-            <!-- Tasks Section -->
-            <div class="bg-card-light dark:bg-card-dark rounded-xl shadow-sm p-4 sm:p-6">
-              <div class="flex flex-wrap justify-between gap-3 pb-4">
-                <div class="flex min-w-72 flex-col gap-3">
-                  <p class="text-text-light dark:text-text-dark text-4xl font-black leading-tight tracking-[-0.033em]">Mes Tâches</p>
-                  <p class="text-text-secondary-light dark:text-text-secondary-dark text-base font-normal leading-normal">Gérez vos tâches quotidiennes et restez organisé</p>
-                </div>
-              </div>
-
-              <!-- Add Task Form -->
-              <div id="addTaskForm" class="flex items-start py-3 gap-3 @container border-t border-b border-border-light dark:border-border-dark">
-                <div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 shrink-0 mt-2" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDvx4bKTP95_RbqzrSmILFbjBEhp7vft0rpIn1kEnsm7RnY_SO2HEzpUZclki9gc0VY5yqJ8r1Ei6KMRs0VdchJxlzqKlfNX4qeVa1zDEZjhYlBjYP_08rGE546zkueI5EVgMCADqFsQEgEZilyW8MNOe5UxRF1WYoRfKrbIIH-Sn2cvnr6b4Toj4SxgXL_erZR_lXA6NiBgXzNr_Rn4HSpbq4uD-WOHaBLl-9dPAA872RWn0Mn_UIc9cvngnmSojpFUdHE24L0r2U");'></div>
-                <div class="flex flex-col gap-2 flex-1">
-                  <div class="flex w-full flex-1 items-stretch rounded-lg">
-                    <input id="taskTitle" class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-text-light dark:text-text-dark focus:outline-none focus:ring-2 focus:ring-primary/50 border-none bg-input-light dark:bg-input-dark h-12 placeholder:text-text-secondary-light dark:placeholder:text-text-secondary-dark px-4 text-base font-normal leading-normal" placeholder="Titre de la tâche..." value=""/>
-                  </div>
-                  <div class="flex flex-col sm:flex-row gap-2 w-full">
-                    <div class="flex w-full flex-1 items-stretch rounded-lg">
-                      <input id="taskDescription" class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-text-light dark:text-text-dark focus:outline-none focus:ring-2 focus:ring-primary/50 border-none bg-input-light dark:bg-input-dark h-12 placeholder:text-text-secondary-light dark:placeholder:text-text-secondary-dark px-4 text-base font-normal leading-normal" placeholder="Ajouter une description... (optionnel)" value=""/>
-                    </div>
-                    <div class="flex items-stretch rounded-lg sm:w-48">
-                      <select id="taskCategory" class="form-select flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-text-light dark:text-text-dark focus:outline-none focus:ring-2 focus:ring-primary/50 border-none bg-input-light dark:bg-input-dark h-12 placeholder:text-text-secondary-light dark:placeholder:text-text-secondary-dark px-4 text-base font-normal leading-normal">
-                        <option value="">Aucun</option>
-                      </select>
-                    </div>
-                  </div>
-                </div>
-                <div class="flex items-center justify-center self-end">
-                  <button id="addTaskBtn" class="min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary text-white text-sm font-medium leading-normal hover:bg-primary/90">
-                    <span class="truncate">Ajouter</span>
-                  </button>
-                </div>
-              </div>
-
-              <!-- Filter Tabs -->
-              <div class="flex px-4 py-3">
-                <div class="flex h-10 flex-1 items-center justify-center rounded-lg bg-input-light dark:bg-input-dark p-1">
-                  <label class="flex cursor-pointer h-full grow items-center justify-center overflow-hidden rounded-lg px-2 has-[:checked]:bg-card-light dark:has-[:checked]:bg-card-dark has-[:checked]:shadow-sm has-[:checked]:text-primary text-text-secondary-light dark:text-text-secondary-dark text-sm font-medium leading-normal">
-                    <span class="truncate">Toutes</span>
-                    <input checked class="invisible w-0" name="task-filter" type="radio" value="all"/>
-                  </label>
-                  <label class="flex cursor-pointer h-full grow items-center justify-center overflow-hidden rounded-lg px-2 has-[:checked]:bg-card-light dark:has-[:checked]:bg-card-dark has-[:checked]:shadow-sm has-[:checked]:text-primary text-text-secondary-light dark:text-text-secondary-dark text-sm font-medium leading-normal">
-                    <span class="truncate">Actives</span>
-                    <input class="invisible w-0" name="task-filter" type="radio" value="active"/>
-                  </label>
-                  <label class="flex cursor-pointer h-full grow items-center justify-center overflow-hidden rounded-lg px-2 has-[:checked]:bg-card-light dark:has-[:checked]:bg-card-dark has-[:checked]:shadow-sm has-[:checked]:text-primary text-text-secondary-light dark:text-text-secondary-dark text-sm font-medium leading-normal">
-                    <span class="truncate">Terminées</span>
-                    <input class="invisible w-0" name="task-filter" type="radio" value="completed"/>
-                  </label>
-                </div>
-              </div>
-
-              <!-- Tasks Counter -->
-              <div class="px-4 py-3 border-t border-border-light dark:border-border-dark">
-                <p id="taskCounter" class="text-sm font-medium text-text-secondary-light dark:text-text-secondary-dark">Vous avez 0 tâche(s) active(s) restante(s)</p>
-              </div>
-
-              <!-- Tasks List -->
-              <div id="tasksList" class="px-4 py-2 border-t border-border-light dark:border-border-dark">
-                <!-- Tasks will be inserted here -->
-              </div>
-
-              <!-- Empty State -->
-              <div id="emptyState" class="text-center py-10 hidden">
-                <p class="text-text-secondary-light dark:text-text-secondary-dark">Votre liste de tâches est vide.</p>
-                <p class="text-text-secondary-light dark:text-text-secondary-dark">Ajoutez une tâche pour commencer !</p>
-              </div>
-            </div>
-
-            <!-- Categories Section -->
-            <div class="bg-card-light dark:bg-card-dark rounded-xl shadow-sm p-4 sm:p-6">
-              <div class="flex flex-col gap-3 pb-4">
-                <p class="text-text-light dark:text-text-dark text-2xl font-bold leading-tight tracking-[-0.033em]">Gérer les Catégories</p>
-                <p class="text-text-secondary-light dark:text-text-secondary-dark text-base font-normal leading-normal">Créer, modifier ou supprimer des catégories de tâches</p>
-              </div>
-              <div class="flex flex-col gap-4 border-t border-border-light dark:border-border-dark pt-4">
-                <div class="flex items-center gap-2">
-                  <input id="newCategoryInput" class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-text-light dark:text-text-dark focus:outline-none focus:ring-2 focus:ring-primary/50 border-none bg-input-light dark:bg-input-dark h-10 placeholder:text-text-secondary-light dark:placeholder:text-text-secondary-dark px-4 text-sm font-normal leading-normal" placeholder="Nom de la nouvelle catégorie..." value=""/>
-                  <button id="addCategoryBtn" class="flex-shrink-0 min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary text-white text-sm font-medium leading-normal hover:bg-primary/90">
-                    <span class="truncate">Ajouter</span>
-                  </button>
-                </div>
-                <div id="categoriesList" class="flex flex-col gap-2">
-                  <!-- Categories will be inserted here -->
-                </div>
-              </div>
-            </div>
-          </main>
-        </div>
-      </div>
+<body>
+<a class="passe" href="#phrase">Aller à l'ajout</a>
+<header class="haut">
+  <strong>Task Flow</strong>
+  <div class="segments" role="group" aria-label="Vue"><button type="button" data-vue="mois">Mois</button><button type="button" data-vue="semaine">Semaine</button><button type="button" data-vue="liste">Liste</button></div>
+  <div class="reglages"><button id="ouvrir-cat" type="button">Catégories</button><button id="ouvrir-donnees" type="button">Données</button></div>
+</header>
+<main>
+  <section id="horizon" aria-labelledby="horizon-titre">
+    <h2 id="horizon-titre">À l'horizon</h2>
+    <div id="piste"></div>
+  </section>
+  <section id="agenda" aria-labelledby="titre">
+    <div class="barre">
+      <h1 id="titre" aria-live="polite">Calendrier</h1>
+      <div class="pas"><button id="avant" type="button" aria-label="Précédent"></button><button id="auj" type="button">Aujourd'hui</button><button id="apres" type="button" aria-label="Suivant"></button></div>
+      <button id="nouvelle" class="plein" type="button">Nouvelle tâche</button>
     </div>
-  </div>
+    <div id="vue"></div>
+  </section>
+  <aside id="cote" aria-label="Tâches du jour">
+    <form id="ajout" autocomplete="off">
+      <label for="phrase">Ajout rapide</label>
+      <div><input id="phrase" maxlength="300" placeholder="Oral vendredi à 14h #Cours" aria-describedby="compris" enterkeyhint="done"><button aria-label="Ajouter"></button></div>
+      <p id="compris" aria-live="polite"></p>
+    </form>
+    <p id="demo" hidden>Ce sont des exemples. <button id="vider" type="button">Commencer avec un calendrier vide</button></p>
+    <div class="filtres">
+      <label class="vh" for="cherche">Chercher</label><input id="cherche" type="search" placeholder="Chercher">
+      <label class="vh" for="tri">Catégorie</label><select id="tri"></select>
+    </div>
+    <div id="jour"></div>
+  </aside>
+</main>
+<footer class="pied"><p>Abdérémane Attoumani</p><a href="https://abderemaneattoumani.vercel.app/">Mon portfolio</a><a href="https://github.com/abderemaneattoumani/task_flow" rel="noopener">Le code</a></footer>
 
-  <!-- JavaScript -->
-  <script src="./js/script.js"></script>
+<dialog id="fiche" aria-labelledby="fiche-titre">
+  <form id="fiche-form" method="dialog">
+    <h2 id="fiche-titre"></h2>
+    <label>Titre<input name="title" required maxlength="200"></label>
+    <div class="trois"><label>Date<input name="due" type="date"></label><label>Heure<input name="time" type="time"></label><label>Durée<select name="minutes"></select></label></div>
+    <div class="trois"><label>Catégorie<select name="category"></select></label><label>Priorité<select name="priority"></select></label><label>Répéter<select name="repeat"></select></label></div>
+    <label>Notes<textarea name="description" rows="3" maxlength="2000"></textarea></label>
+    <div class="actions"><button class="plein" value="ok">Enregistrer</button><button class="leger" type="button" data-fermer>Annuler</button><span></span><button class="leger" type="button" id="faite"></button><button class="leger rouge" type="button" id="supprimer">Supprimer</button></div>
+  </form>
+</dialog>
+<dialog id="cats" aria-labelledby="cats-titre">
+  <h2 id="cats-titre">Catégories</h2>
+  <ul id="cats-liste"></ul>
+  <form id="cats-ajout"><label class="vh" for="cat-nom">Nouvelle catégorie</label><input id="cat-nom" maxlength="40" placeholder="Nouvelle catégorie"><button class="leger">Ajouter</button></form>
+  <div class="actions"><button class="plein" type="button" data-fermer>Terminé</button></div>
+</dialog>
+<dialog id="donnees" aria-labelledby="donnees-titre">
+  <h2 id="donnees-titre">Vos données</h2>
+  <p>Vos tâches sont dans ce navigateur, sur cet appareil. Personne d'autre ne les voit. Si vous effacez les données du navigateur, elles partent avec : gardez une copie.</p>
+  <div class="pile">
+    <button class="leger" type="button" id="exporter">Enregistrer une copie</button>
+    <label class="leger" for="importer">Reprendre une copie</label><input class="vh" id="importer" type="file" accept="application/json,.json">
+    <button class="leger" type="button" id="ics">Envoyer vers votre agenda (.ics)</button>
+  </div>
+  <p id="donnees-etat" role="status"></p>
+  <div class="actions"><button class="plein" type="button" data-fermer>Fermer</button></div>
+</dialog>
+<div id="avis" role="status" hidden><span></span><button type="button">Annuler</button></div>
+<noscript><p class="passe-noscript">Task Flow a besoin de JavaScript pour garder vos tâches sur cet appareil.</p></noscript>
 </body>
 </html>

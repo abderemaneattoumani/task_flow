@@ -1,0 +1,5 @@
+{
+  "name": "Task Flow", "short_name": "Task Flow", "lang": "fr", "start_url": "./", "scope": "./", "display": "standalone",
+  "background_color": "#ffffff", "theme_color": "#ffffff", "description": "Un calendrier de tâches qui montre les échéances qui approchent.",
+  "icons": [{ "src": "icone.svg", "type": "image/svg+xml", "sizes": "any" }, { "src": "icone-512.png", "type": "image/png", "sizes": "512x512" }, { "src": "icone-512.png", "type": "image/png", "sizes": "512x512", "purpose": "maskable" }]
+}
